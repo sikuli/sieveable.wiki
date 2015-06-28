@@ -12,7 +12,7 @@ As the number of mobile apps has proliferated in market places, searching for ne
 ## What is Sieveable for?
 Sieveable can do the following:
 
-- Searching Android apps across three levels: listing details, User Interface structure, and API calls.
+- Searching Android apps across multiple levels: listing details, User Interface structure, Manifest, and API calls.
 - Developers can use it to find good design examples for inspiration.
 - Enable developers to search for examples of apps that use certain API calls.
 
