@@ -1,5 +1,4 @@
-
-![](https://raw.githubusercontent.com/wiki/sikuli/sieveable/images/sieveable.png)
+[[images/sieveable.png]]
 
 1. [What is Sieveable?](#what-is-sieveable)
 2. [What is Sieveable for?](#what-is-sieveable-for)
