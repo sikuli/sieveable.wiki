@@ -1,5 +1,5 @@
 # Store Listing Details Search
-Sieveable supports searching by apps' store listing details information on the [Google Play store](https://play.google.com). The available listing details information are listed below:
+Sieveable supports searching by apps' store listing details information listed on the [Google Play store](https://play.google.com). The following listing details information can be searched in Sieveable:
 
 
 |  Element Tag Name |     Element Value                          |
