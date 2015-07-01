@@ -1,5 +1,5 @@
 # Store Listing Details Search
-Sieveable supports searching by apps' store listing details information listed on the [Google Play store](https://play.google.com). The following listing details information can be searched in Sieveable:
+Sieveable supports searching for apps by their store listing details information listed on the official [Google Play store](https://play.google.com). You may search for any listing details information using the XML tag *listing-details*. For example, ```<listing-details>photos editing</listing-details>```. You may also search for more specific fields by specifying any of the following listing details information in the search query:
 
 
 |  Element Tag Name |     Element Value                          |
@@ -24,12 +24,12 @@ Sieveable supports searching by apps' store listing details information listed o
 
 ## Sieveable Query Examples:
 
-- Find apps whose download count is between 500M and 1B.
+- Find apps whose description contains the phrase "photo editing".
 
 ```
 MATCH app
 WHERE
-    <downloads-count-text>500,000,000 - 1,000,000,000</downloads-count-text>
+    <listing-details>photo editing</listing-details>
 RETURN app
 ```
 
@@ -39,5 +39,14 @@ RETURN app
 MATCH app
 WHERE
     <developer>Google Inc.</developer>
+RETURN app
+```
+
+- Find apps whose download count is between 500M and 1B.
+
+```
+MATCH app
+WHERE
+    <downloads-count-text>500,000,000 - 1,000,000,000</downloads-count-text>
 RETURN app
 ```
