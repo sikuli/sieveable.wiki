@@ -1,4 +1,8 @@
-[[images/sieveable.png]]
+<p align="center">
+  <a href="http://sieveable.io">
+    <img height="150" width="450" src="https://github.com/sikuli/sieveable/wiki/images/sieveable.png">
+  </a>
+</p>
 
 1. [What is Sieveable?](#what-is-sieveable)
 2. [What is Sieveable for?](#what-is-sieveable-for)
