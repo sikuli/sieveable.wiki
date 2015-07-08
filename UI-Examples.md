@@ -69,7 +69,7 @@ WHERE
 RETURN app
 ```
 **Example:**
-In this example, we use a user-friendly cURL-like tool named [HTTPie]('https://github.com/jkbrzt/httpie') to send an HTTP GET request to the server for the query shown above.
+In this example, we use a user-friendly cURL-like tool named [HTTPie](https://github.com/jkbrzt/httpie) to send an HTTP GET request to the server for the query shown above.
 
 ```
 http GET http://localhost:3000/q/json \
