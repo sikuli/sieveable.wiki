@@ -59,13 +59,13 @@ App: Planet Fitness, version: 3.8
 
 # Advanced Examples
 ## JSON Response
-You can send an HTTP request to Sieveable and receiev a JSON response from sieveable's server.
+You can send an HTTP GET request to Sieveable and receive a JSON response from sieveable's server.
 
-## Get all Buttons' text values
+## Get Button text values
 ```
 MATCH app
 WHERE
-    <TextView android:text="(*)"/>
+    <Button android:text="(*)"/>
 RETURN app
 ```
 **Example:**
@@ -75,41 +75,38 @@ In this example, we use a user-friendly cURL-like tool named [HTTPie]('https://g
 http GET http://localhost:3000/q/json \
 queryText=='MATCH app\
 WHERE\
-<TextView android:text="(*)"/>\
+<Button android:text="(*)"/>\
 RETURN app, $1'
 ```
 Below is a portion of the response:
 
-```JSON
+**Response:**
+
+```JavaScript
     {
         "app": {
-            "id": "com.google.android.videos-32251", 
-            "packageName": "com.google.android.videos", 
-            "version": "32251"
+            "id": "com.google.android.apps.books-20921", 
+            "packageName": "com.google.android.apps.books", 
+            "version": "20921"
         }, 
         "listing": {}, 
         "manifest": {}, 
         "ui": {
             "returnAttributes": {
                 "$1": [
-                    "Age", 
-                    "Born", 
-                    "More episodes available in the Play Store.", 
-                    "Depending on your data plan, downloading videos when not connected to Wi-Fi may result in additional charges.", 
-                    "You can change this any time in Settings.", 
-                    "You can change this any time in Settings.", 
-                    "To seek precisely, drag or swipe here", 
-                    "To seek precisely, drag or swipe here", 
-                    "Help", 
-                    "Help", 
-                    "Searching for devices…", 
-                    "Just missed", 
-                    "Show cards", 
-                    "What’s this song?"
+                    "Rate & review", 
+                    "Share", 
+                    "Add account", 
+                    "Wikipedia", 
+                    "Search", 
+                    "Rate & review", 
+                    "Share", 
+                    "Rate & review", 
+                    "Share"
                 ]
             }
         }
-    }, 
+    } 
 ```
 
 You may also rename the default $1 field using any alias you like.
@@ -120,9 +117,39 @@ You may also rename the default $1 field using any alias you like.
 http GET http://localhost:3000/q/json \
 queryText=='MATCH app\
 WHERE\
-<TextView android:text="(*)"/>\
+<Button android:text="(*)"/>\
 RETURN app, u$1 as buttonText'
 ```
 Notice the u in u$1 for the UI field. If you have more than one field, you can do: ```Return app, u$1 as foo, u$2 as bar``` and so on.
+
+**Response:**
+
+```JavaScript
+ {
+        "app": {
+            "id": "com.outfit7.talkingtom-73", 
+            "packageName": "com.outfit7.talkingtom", 
+            "version": "73"
+        }, 
+        "listing": {}, 
+        "manifest": {}, 
+        "ui": {
+            "returnAttributes": {
+                "buttonText": [
+                    "Upload to Facebook", 
+                    "Upload to YouTube", 
+                    "Upload to Renren", 
+                    "Upload to Facebook", 
+                    "Upload to Renren", 
+                    "Upload to YouTube", 
+                    "OK", 
+                    "Upload to Facebook", 
+                    "Upload to YouTube", 
+                    "Upload to Renren"
+                ]
+            }
+        }
+    }
+```
 
 
