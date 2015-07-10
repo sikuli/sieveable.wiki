@@ -1,155 +1,302 @@
 # Searching for UI Examples
 
 
-## Sign Up
-**Example:** Apps that have a Sign up Button
 
-```
+## Common Screens
+- Sign in / Login
+
+```xml
 MATCH app
 WHERE
-    <Button android:text="Sign Up"/>
+    <Button android:text="Sign In"/>
+RETURN app
+```
+- Signup / Register
+
+```xml
+MATCH app
+WHERE
+    <EditText android:inputType="textEmailAddress"/>
+    <EditText android:inputType="textPassword"/>
+    <EditText/>
+    <Button/>
+RETURN app
+```
+- Settings / Preferences
+
+```xml
+MATCH app
+WHERE
+    <PreferenceScreen>
+        <ListPreference/>
+    </PreferenceScreen>
+    <code class=" android.content.Context" method="getSharedPreferences"/>
+RETURN app
+```
+- Profile
+
+```xml
+MATCH app
+WHERE
+    <LinearLayout>
+        <RelativeLayout>
+            <ImageView/>
+        </RelativeLayout/>
+        <RelativeLayout>
+            <TextView/>
+        </RelativeLayout>
+    </LinearLayout/>
+    
+RETURN app
+```
+- Maps
+
+```xml
+MATCH app
+WHERE
+    <uses-library android:name="com.google.android.maps"/>
+    <com.google.android.maps.MapView/>
+    <code class="com.google.android.gms.maps.MapFragment" method="getMapAsync"/>
+RETURN app
+```
+- Forms
+
+```xml
+MATCH app
+WHERE
+    <ScrollView>
+        <TextView/>
+        <EditText/>
+        <EditText/>
+        <Button/>
+    <ScrollView/>
 RETURN app
 ```
 
-**Example:** Apps that have a Sign up TextView
+- List of items
 
-```
+```xml
 MATCH app
 WHERE
-    <TextView android:text="Sign Up"/>
-RETURN app
-```
-**Screenshots of the returned apps:**
-App: Airbnb, version: 3.14.0
-
-[[images/com.airbnb.android-160355.png]] 
-
-## Lists
-**Example:**
-
-```
-MATCH app
-WHERE
-    <ListView>
-        <FrameLayout/>
-        <FrameLayout/>
-    </ListView>
+    <LinearLayout>
+        <TextView/>
+    </LinearLayout>
+    <code class="android.widget.AbsListView" method="setAdapter"/>
 RETURN app
 ```
 
-## Navigation Drawer
-**Example**:
+## Data Views
+- Infinite Scrolling
 
-```
+```xml
 MATCH app
 WHERE
-	<android.support.v4.widget.DrawerLayout>
-	    <RelativeLayout>
-	       <View/>
-	       <FrameLayout/>
-	    </RelativeLayout>
-	</android.support.v4.widget.DrawerLayout>
+    <code class="android.widget.AbsListView.OnScrollListene" method="onScroll"/>
+    <code class="android.widget.AbsListView.OnScrollListene" method="onScrollStateChanged"/>
 RETURN app
 ```
-**Screenshots of the returned apps:**
-App: Planet Fitness, version: 3.8
-
-[[images/GymLocator.aurnh.com-42.png]]
-
-
-# Advanced Examples
-## JSON Response
-You can send an HTTP GET request to Sieveable and receive a JSON response from sieveable's server.
-
-## Get Button text values
-```
+- Horizontal Scrolling
+- a) Horizontal ListView Using a third party library.
+   
+```xml
 MATCH app
 WHERE
-    <Button android:text="(*)"/>
+    <org.lucasr.twowayview.widget.TwoWayView/>
 RETURN app
 ```
-**Example:**
-In this example, we use a user-friendly cURL-like tool named [HTTPie](https://github.com/jkbrzt/httpie) to send an HTTP GET request to the server for the query shown above.
+- b) Horizontal ScrollView
 
-```
-http GET http://localhost:3000/q/json \
-queryText=='MATCH app\
-WHERE\
-<Button android:text="(*)"/>\
-RETURN app, $1'
-```
-Below is a portion of the response:
-
-**Response:**
-
-```JavaScript
-    {
-        "app": {
-            "id": "com.google.android.apps.books-20921", 
-            "packageName": "com.google.android.apps.books", 
-            "version": "20921"
-        }, 
-        "listing": {}, 
-        "manifest": {}, 
-        "ui": {
-            "returnAttributes": {
-                "$1": [
-                    "Rate & review", 
-                    "Share", 
-                    "Add account", 
-                    "Wikipedia", 
-                    "Search", 
-                    "Rate & review", 
-                    "Share", 
-                    "Rate & review", 
-                    "Share"
-                ]
-            }
-        }
-    } 
+```xml
+MATCH app
+WHERE
+    <HorizontalScrollView>
+        <android:orientation="horizontal"/>
+    </HorizontalScrollView>
+RETURN app
 ```
 
-You may also rename the default $1 field using any alias you like.
+- Vertical ScrollView
 
-**Example:**
-
+```xml
+MATCH app
+WHERE
+<ScrollView>
+    <LinearLayout android:orientation="vertical"/>
+</ScrollView>
+RETURN app
 ```
-http GET http://localhost:3000/q/json \
-queryText=='MATCH app\
-WHERE\
-<Button android:text="(*)"/>\
-RETURN app, u$1 as buttonText'
-```
-Notice the u in u$1 for the UI field. If you have more than one field, you can do: ```Return app, u$1 as foo, u$2 as bar``` and so on.
+- Scrollable TextView
 
-**Response:**
-
-```JavaScript
- {
-        "app": {
-            "id": "com.outfit7.talkingtom-73", 
-            "packageName": "com.outfit7.talkingtom", 
-            "version": "73"
-        }, 
-        "listing": {}, 
-        "manifest": {}, 
-        "ui": {
-            "returnAttributes": {
-                "buttonText": [
-                    "Upload to Facebook", 
-                    "Upload to YouTube", 
-                    "Upload to Renren", 
-                    "Upload to Facebook", 
-                    "Upload to Renren", 
-                    "Upload to YouTube", 
-                    "OK", 
-                    "Upload to Facebook", 
-                    "Upload to YouTube", 
-                    "Upload to Renren"
-                ]
-            }
-        }
-    }
+```xml
+MATCH app
+WHERE
+    <TextView android:scrollbars="vertical"/>
+RETURN app
 ```
 
+- Pull to Refresh
 
+```xml
+MATCH app
+WHERE
+    <android.support.v4.widget.SwipeRefreshLayout>
+        <ListView/>
+    </android.support.v4.widget.SwipeRefreshLayout>
+    <code class="android.support.v4.widget.SwipeRefreshLayout" method="setOnRefreshListener" />
+RETURN app
+```
+
+## Dialogs
+- Alert Dialogs
+
+```xml
+MATCH app
+WHERE
+    <LinearLayout>
+        <Button/>
+    </LinearLayout>
+    <code class="android.app.AlertDialog" method="setMessage"/>
+    <code class="android.app.Dialog" method="show"/>
+RETURN app
+```
+- TimePicker Dialogs
+
+```xml
+MATCH app
+WHERE
+    <code class="android.app.TimePickerDialog.OnTimeSetListener" method="onTimeSet"/>
+RETURN app
+```
+- DatePicker Dialogs
+
+```xml
+MATCH app
+WHERE
+    <code class="android.app.DatePickerDialog" method="getDatePicker"/>
+RETURN app
+```
+
+## UI components
+- App Rating
+
+```xml
+MATCH app
+WHERE
+    <code class="android.app.AlertDialog.Builder" method="create"/>
+    <Button android:text="(Rate*)">
+RETURN app
+```
+- Toggle Button
+
+```xml
+MATCH app
+WHERE
+    <ToggleButton/>
+    <code class="android.widget.CompoundButton" method="isChecked"/>
+RETURN app
+```
+
+- Switch Button
+- 
+```xml
+MATCH app
+WHERE
+    <Switch/>
+    <code class="android.widget.CompoundButton" method="isChecked"/>
+RETURN app
+```
+
+- 4 Star Rating bar
+
+```xml
+MATCH app
+WHERE
+    <RatingBar android:numStars="4"/>
+    <code class="android.widget.RatingBar" method="getRating"/>
+RETURN app
+```
+
+
+# Navigation
+
+- Action Bar with Tabs
+
+```xml
+MATCH app
+WHERE
+    <code class="android.app.ActionBar.Tab" method="setTabListener"/>
+    <code class="android.app.ActionBar" method="addTab"/>
+RETURN app
+```
+- Navigation Drawer
+
+```xml
+MATCH app
+WHERE
+    <android.support.v4.widget.DrawerLayout>
+    <code class="android.widget.ListView" method="setAdapter"/>
+RETURN app
+```
+- Up Button
+
+```xml
+MATCH app
+WHERE
+    <code class="android.app.ActionBar" method="setDisplayHomeAsUpEnabled"/>
+RETURN app
+```
+- Swipe Views (View Pager with Fragment)
+
+```xml
+MATCH app
+WHERE
+    <android.support.v4.view.ViewPager>
+    <code class="android.support.v4.view.ViewPager" method="setAdapter"/>
+    <code class="android.support.v4.app.FragmentPagerAdapter" method="getItem"/>
+RETURN app
+```
+- Fragments
+
+```xml
+MATCH app
+WHERE
+    <fragment/>
+    <code class="android.app.Fragment" method="onCreate"/>
+RETURN app
+```
+## Interactions
+- Contextual menu for any view.
+
+```xml
+MATCH app
+WHERE
+    <code class="
+android.view.ActionMode.Callback" method="onActionItemClicked"/>
+    <code class="android.view.View" method="startActionMode"/>
+RETURN app
+```
+
+- Popup Menu
+
+```xml
+MATCH app
+WHERE
+    <menu>
+        <item/>
+        <item/>
+    </menu>
+    <code class="android.widget.PopupMenu" method="getMenuInflater"/>
+    <code class="android.widget.PopupMenu" method="show"/>
+RETURN app
+```
+- Action Bar with actions
+
+```xml
+MATCH app
+WHERE
+    <menu>
+        <item android:showAsAction="ifRoom"/>
+    </menu>
+    <code class="android.app.Activity" method="getMenuInflater"/>>
+RETURN app
+```
