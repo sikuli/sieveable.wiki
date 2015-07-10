@@ -46,7 +46,6 @@ WHERE
             <TextView/>
         </RelativeLayout>
     </LinearLayout/>
-    
 RETURN app
 ```
 - Maps
@@ -297,6 +296,6 @@ WHERE
     <menu>
         <item android:showAsAction="ifRoom"/>
     </menu>
-    <code class="android.app.Activity" method="getMenuInflater"/>>
+    <code class="android.app.Activity" method="getMenuInflater"/>
 RETURN app
 ```
