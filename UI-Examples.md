@@ -3,7 +3,9 @@
 
 
 ## Common Screens
-- Sign in / Login
+- Sign In / Login
+
+a) Sign in Button
 
 ```xml
 MATCH app
@@ -11,7 +13,16 @@ WHERE
     <Button android:text="Sign In"/>
 RETURN app
 ```
-- Signup / Register
+b) Sign in TextView
+  
+```xml
+MATCH app
+WHERE
+    <TextView android:text="Sign In"/>
+RETURN app
+```
+
+- Sign Up / Register
 
 ```xml
 MATCH app
@@ -30,7 +41,7 @@ WHERE
     <PreferenceScreen>
         <ListPreference/>
     </PreferenceScreen>
-    <code class=" android.content.Context" method="getSharedPreferences"/>
+    <code class="android.content.Context" method="getSharedPreferences"/>
 RETURN app
 ```
 - Profile
@@ -53,11 +64,12 @@ RETURN app
 ```xml
 MATCH app
 WHERE
-    <uses-library android:name="com.google.android.maps"/>
-    <com.google.android.maps.MapView/>
-    <code class="com.google.android.gms.maps.MapFragment" method="getMapAsync"/>
+    <meta-data android:name="com.google.android.maps.v2.API_KEY"/>
+    <code class="com.google.android.gms.maps.GoogleMap" method="addMarker"/>
+    <fragment android:name="com.google.android.gms.maps.SupportMapFragment"/>
 RETURN app
 ```
+
 - Forms
 
 ```xml
@@ -72,30 +84,21 @@ WHERE
 RETURN app
 ```
 
-- List of items
-
-```xml
-MATCH app
-WHERE
-    <LinearLayout>
-        <TextView/>
-    </LinearLayout>
-    <code class="android.widget.AbsListView" method="setAdapter"/>
-RETURN app
-```
 
 ## Data Views
-- Infinite Scrolling
+- Infinite Scrolling with a ProgressBar
 
 ```xml
 MATCH app
 WHERE
-    <code class="android.widget.AbsListView.OnScrollListene" method="onScroll"/>
-    <code class="android.widget.AbsListView.OnScrollListene" method="onScrollStateChanged"/>
+    <ProgressBar/>
+    <code class="android.widget.AbsListView.OnScrollListener" method="onScroll"/>
+    <code class="android.widget.AbsListView.OnScrollListener" method="onScrollStateChanged"/>
 RETURN app
 ```
-- Horizontal Scrolling
-- a) Horizontal ListView Using a third party library.
+- Scrolling
+
+a) Horizontal ListView Using a third party library.
    
 ```xml
 MATCH app
@@ -103,18 +106,18 @@ WHERE
     <org.lucasr.twowayview.widget.TwoWayView/>
 RETURN app
 ```
-- b) Horizontal ScrollView
+b) Horizontal ScrollView
 
 ```xml
 MATCH app
 WHERE
     <HorizontalScrollView>
-        <android:orientation="horizontal"/>
+        <LinearLayout android:orientation="horizontal"/>
     </HorizontalScrollView>
 RETURN app
 ```
-
-- Vertical ScrollView
+  
+c) Vertical ScrollView
 
 ```xml
 MATCH app
@@ -163,6 +166,9 @@ RETURN app
 ```xml
 MATCH app
 WHERE
+    <LinearLayout>
+        <Button/>
+    </LinearLayout>
     <code class="android.app.TimePickerDialog.OnTimeSetListener" method="onTimeSet"/>
 RETURN app
 ```
@@ -171,6 +177,9 @@ RETURN app
 ```xml
 MATCH app
 WHERE
+    <LinearLayout>
+        <Button/>
+    </LinearLayout>
     <code class="android.app.DatePickerDialog" method="getDatePicker"/>
 RETURN app
 ```
@@ -182,9 +191,20 @@ RETURN app
 MATCH app
 WHERE
     <code class="android.app.AlertDialog.Builder" method="create"/>
-    <Button android:text="(Rate*)">
+    <Button android:text="(Rate*)"/>
 RETURN app
 ```
+
+- 4 Stars Rating bar
+
+```xml
+MATCH app
+WHERE
+    <RatingBar android:numStars="4"/>
+    <code class="android.widget.RatingBar" method="getRating"/>
+RETURN app
+```
+
 - Toggle Button
 
 ```xml
@@ -196,22 +216,12 @@ RETURN app
 ```
 
 - Switch Button
-- 
+ 
 ```xml
 MATCH app
 WHERE
     <Switch/>
     <code class="android.widget.CompoundButton" method="isChecked"/>
-RETURN app
-```
-
-- 4 Star Rating bar
-
-```xml
-MATCH app
-WHERE
-    <RatingBar android:numStars="4"/>
-    <code class="android.widget.RatingBar" method="getRating"/>
 RETURN app
 ```
 
@@ -232,8 +242,8 @@ RETURN app
 ```xml
 MATCH app
 WHERE
-    <android.support.v4.widget.DrawerLayout>
-    <code class="android.widget.ListView" method="setAdapter"/>
+    <android.support.v4.widget.DrawerLayout/>
+    <code class="android.support.v4.widget.DrawerLayout" method="setDrawerListener"/>
 RETURN app
 ```
 - Up Button
@@ -241,6 +251,7 @@ RETURN app
 ```xml
 MATCH app
 WHERE
+    <activity android:parentActivityName="(*)"/>
     <code class="android.app.ActionBar" method="setDisplayHomeAsUpEnabled"/>
 RETURN app
 ```
@@ -249,7 +260,7 @@ RETURN app
 ```xml
 MATCH app
 WHERE
-    <android.support.v4.view.ViewPager>
+    <android.support.v4.view.ViewPager/>
     <code class="android.support.v4.view.ViewPager" method="setAdapter"/>
     <code class="android.support.v4.app.FragmentPagerAdapter" method="getItem"/>
 RETURN app
@@ -264,14 +275,23 @@ WHERE
 RETURN app
 ```
 ## Interactions
-- Contextual menu for any view.
+- Batch actions inside a contextual menu for a ListView.
 
 ```xml
 MATCH app
 WHERE
-    <code class="
-android.view.ActionMode.Callback" method="onActionItemClicked"/>
-    <code class="android.view.View" method="startActionMode"/>
+    <code class="android.widget.ListView" method="setMultiChoiceModeListener"/>
+    <code class="android.widget.ListView" method="setChoiceMode"/>
+RETURN app
+```
+
+- Batch actions inside a contextual menu for a GridView.
+
+```xml
+MATCH app
+WHERE
+    <code class="android.widget.GridView" method="setMultiChoiceModeListener"/>
+    <code class="android.widget.GridView" method="setChoiceMode"/>
 RETURN app
 ```
 
