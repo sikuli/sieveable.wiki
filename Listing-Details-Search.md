@@ -24,6 +24,7 @@ Sieveable supports searching for apps by their store listing details information
 
 ## Sieveable Query Examples:
 
+### Retrieve app's information (package name, version code, and version name)
 - Find apps whose description contains the phrase "photo editing".
 
 ```
@@ -49,4 +50,15 @@ MATCH app
 WHERE
     <downloads-count-text>500,000,000 - 1,000,000,000</downloads-count-text>
 RETURN app
+```
+
+### Retrieve app's information and listing detail features
+- Find apps in the Communication category and retrieve their download counts.
+
+```
+MATCH app
+WHERE
+	<store-category>Communication</store-category>
+	<downloads>(*)</downloads>
+RETURN app, l$1 AS downloads
 ```
