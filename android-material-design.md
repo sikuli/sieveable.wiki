@@ -1,7 +1,11 @@
+#You're early!
+**This is a work-in-progress document. You can read it though while I finish it up!**
+
 # Android Material Design Component
 *A list of Android Material Design Components and how apps can use them.*
 ## Table of Contents
 
+  1. [What is Material Design?](#what-is-material-design)
   1. [Material Design Components](#material-design-components)
   1. [Dialog](#dialog)
   1. [Picker](#picker)
@@ -21,8 +25,10 @@
   1. [Search Bar / Quick Entry](#search-bar--quick-entry)
   1. [Switch](#switch)
   1. [References](#references)
-  2. Parse
-  3. Flurry by facebook
+
+
+## What is Material Design?
+> Material design is a comprehensive design language and guidelines developed by Google that makes use of elements from print design, responsive transitions, and depth effects.
 
 ## Material Design Components
 
@@ -34,16 +40,19 @@
   A dialogs is small window that communicates additional information to the user and requires the user to take action (e.g., accept or cancel).
     Android features a number of different dialogs that are subclasses of the base class _android.app.Dialog_: _AlertDialog, AppCompatDialog, CharacterPickerDialog, MediaRouteChooserDialog, Presentation, AlertDialog, MediaRouteControllerDialog,_ and _ProgressDialog_.
   
-  + AlertDialog: A dialog that shows a title, up to three buttons, a list of selectable items, or a custom layout.
+  + **AlertDialog**: A dialog that shows a title, up to three buttons, a list of selectable items, or a custom layout.
   <a name="dialog-screenshot"></a><a name="dialog-screenshot"></a>
   - [**Screenshot**:](#dialog-screenshot)
   
   <a name="dialog-code-example"></a><a name="dialog-code-example"></a>
   - [**Code Examples**:](#dialog-code-example)
+   + Using v7 appcompat library. 
+       + Example:  Alert Dialog using (android.support.v7.app.AlertDialog).
   
-  + Alert Dialog
+    ```java
+  import android.support.v4.app.DialogFragment
+  import android.support.v7.app.AlertDialog;
   
-  ```java
   public class MyAlertDialogFragment extends DialogFragment {
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
@@ -71,8 +80,27 @@
 DialogFragment myAlertDialog = new MyAlertDialogFragment();
 myAlertDialog.show(getSupportFragmentManager(), "alert-tag");
 
-  ```
+    ```
+    + Third-party libraries
+      + [material-dialogs](https://github.com/afollestad/material-dialogs)
+ 
+    ```java
+    import com.afollestad.materialdialogs.MaterialDialog;
+    import android.support.v4.app.DialogFragment;
+    
+    public class RateUsDialog extends DialogFragment {
+    ...
+    @Override
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        return new MaterialDialog.Builder(getActivity())
+                   .title(R.string.rateUsTitle)
+                   .positive(R.string.dismiss)
+                   .build();
+        }
+    }
+    ```
 
+  
   - **External Links**
     - [Design guide](https://www.google.com/design/spec/components/dialogs.html)
     - [Developer guide](http://developer.android.com/guide/topics/ui/dialogs.html)
